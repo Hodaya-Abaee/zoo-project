@@ -36,7 +36,3 @@ A full-stack zoo management system built with **Angular (frontend)** and **ASP.N
 - ASP.NET Core Web API
 - C#
 - In-memory database (DataBase class)
-
----
-
-## 🔗 Project Structure
