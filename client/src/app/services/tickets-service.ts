@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Tickets } from '../classes/Tickets';
+import { environment } from '../../environments/environment';
+
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +17,7 @@ export class TicketsService {
     return this.nextCode++;
   }
   
-  baseURL: string = 'https://localhost:7293/api/Tickets/';
+  baseURL: string = `${environment.apiUrl}/api/Tickets/`;
 
   GetTicketsByIdVisitors(idVisitors: string): Observable<Array<Tickets>> {
     return this.http.get<Array<Tickets>>(`${this.baseURL}GetTicketsByIdVisitors/${idVisitors}`);

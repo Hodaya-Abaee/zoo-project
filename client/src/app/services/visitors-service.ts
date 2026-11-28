@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Visitors } from '../classes/Visitors';
+import { environment } from '../../environments/environment';
+
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +12,7 @@ export class VisitorsService {
   constructor(public http: HttpClient) { }
   v:Visitors=new Visitors()
   flag:boolean=true
-  baseUrl: string = 'https://localhost:7293/api/Visitors/';
+  baseUrl: string = `${environment.apiUrl}/api/Visitors/`;
   
   GetVisitorsById(idVisitors: String):Observable<Visitors>{
     return this.http.get<Visitors>(`${this.baseUrl}GetVisitorsById/${idVisitors}`);
